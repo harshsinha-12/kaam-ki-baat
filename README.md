@@ -65,6 +65,10 @@ Numbers from our own repository and calls, built by the team that wrote the code
 | Earlier held-out | 12 | 17% | 42% | 0.20 | 0.25 |
 | **Fresh test, written before this round of tuning** | 22 | 50% | **77%** | 0.45 | 0.55 |
 
+![Grouped bar chart comparing BM25 baseline and Kaam Ki Baat Acc@5 across four internal evaluation sets](docs/media/code-retrieval-comparison.svg)
+
+*Code retrieval accuracy at five (Acc@5), using the rounded values in the table above.*
+
 On the fresh test set the change in this round moved Acc@5 from 64% to 77% and nDCG@10 from 0.51 to 0.55. The held-out gap shows where lexical search stops: questions that share no words with the code. One caveat: the same people wrote the test questions and the search changes.
 
 **Team Memory.** Question types follow the five long-term memory abilities in [LongMemEval](https://arxiv.org/abs/2410.10813) (ICLR 2025): extraction, multi-session, temporal reasoning, knowledge updates and abstention. A conflict category follows [MemoryAgentBench](https://openreview.net/pdf?id=ea2b7a90e40507191ac122fb5aabc382faa44318) (ICLR 2026), and a privacy-scope category checks per-person visibility. The safety numbers matter most: across 35 questions there were **0 false confirmations and 0 out-of-scope passages**. Abstention, conflict, scope, knowledge-update and Hinglish questions are all correct; reworded questions that share no words with the meeting reach 75% on the dev set and **33% on a blind set**, which is the honest limit of word matching and the reason the next step is embedding re-ranking.
