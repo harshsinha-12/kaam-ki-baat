@@ -1,6 +1,6 @@
 # Kaam Ki Baat — BUILD PLAN (single source of truth)
 
-**2026-12-02 · Codex claim · doing.** GitHub adapter and its tests on main `7254ced`: verify PR head/base around file pagination so a moving PR cannot publish a bad path-to-revision association. No contract or live data changes.
+**2026-12-02 · Codex · review.** GitHub adapter on main `7254ced`: read fresh PR metadata after collecting all file pages, refuse changed head/base/count and repeated filenames, and keep the final PR state when the diff is stable. Three new regression cases failed on base. Node 22 typechecks, all 303 synthetic tests, and the Next.js production build passed. No provider operation or production deployment performed. Next: review the adapter PR.
 
 **Every agent (Claude, Codex) and every human reads this first and updates it after each meaningful change.**
 Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](architecture.md). Decisions live in [decisions.md](decisions.md). This file is *status + who does what next*.
