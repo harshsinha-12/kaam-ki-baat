@@ -1,5 +1,7 @@
 # Kaam Ki Baat — BUILD PLAN (single source of truth)
 
+**2026-12-02 · Codex claim · doing.** GitHub adapter and its tests on main `7254ced`: verify PR head/base around file pagination so a moving PR cannot publish a bad path-to-revision association. No contract or live data changes.
+
 **Every agent (Claude, Codex) and every human reads this first and updates it after each meaningful change.**
 Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](architecture.md). Decisions live in [decisions.md](decisions.md). This file is *status + who does what next*.
 
