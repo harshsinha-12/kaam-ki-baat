@@ -42,6 +42,7 @@ export const initialSelector = (): SelectorState => ({
 
 /** Capture the user's comfortable "front" as neutral. */
 export function calibrate(state: SelectorState, yawDeg: number, at: number): SelectorState {
+  if (!Number.isFinite(yawDeg) || !Number.isFinite(at)) return state;
   return { ...state, neutralYaw: yawDeg, filteredYaw: 0, candidate: "leader_desk", candidateSince: at, lastSampleAt: at, tracking: "ok" };
 }
 
@@ -56,7 +57,7 @@ export interface SelectorOutput {
  * Sign convention is normalized by each provider before calling this.
  */
 export function step(state: SelectorState, yawDeg: number | null, at: number, cfg: SelectorConfig = DEFAULT_SELECTOR): SelectorOutput {
-  if (state.neutralYaw === null) return { state, emit: null };
+  if (state.neutralYaw === null || !Number.isFinite(at) || (state.lastSampleAt !== null && at < state.lastSampleAt)) return { state, emit: null };
   if (yawDeg === null || !Number.isFinite(yawDeg)) {
     // Tracking lost: freeze. Never infer a selection from missing data.
     return { state: { ...state, tracking: "lost", lastSampleAt: at }, emit: null };

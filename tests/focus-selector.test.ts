@@ -53,3 +53,22 @@ describe("head-turn selector (webcam / AirPods)", () => {
     assert.ok(emits.includes("code_navigator"));
   });
 });
+
+
+describe("invalid and out-of-order tracking samples", () => {
+  it("does not poison calibration with non-finite yaw or timestamps", () => {
+    const initial = initialSelector();
+    for (const [yaw, at] of [[NaN, 0], [Infinity, 0], [0, NaN], [0, Infinity]]) {
+      assert.deepEqual(calibrate(initial, yaw, at), initial);
+    }
+    const valid = calibrate(initial, 0, 10);
+    assert.deepEqual(calibrate(valid, NaN, 20), valid);
+  });
+  it("ignores invalid or older sample times instead of corrupting dwell and tracking", () => {
+    const current = step(calibrate(initialSelector(), 0, 0), 35, 100).state;
+    for (const at of [NaN, Infinity, 50]) {
+      assert.deepEqual(step(current, -35, at), { state: current, emit: null });
+    }
+    assert.equal(step(current, 35, 150).state.lastSampleAt, 150);
+  });
+});
