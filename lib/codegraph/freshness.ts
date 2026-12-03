@@ -3,6 +3,6 @@
 export type GraphFreshness = "current" | "stale" | "unverified";
 
 export function graphFreshness(graphSha: string, deployedSha?: string | null): GraphFreshness {
-  if (!deployedSha || !/^[0-9a-f]{40}$/i.test(deployedSha)) return "unverified";
+  if (!/^[0-9a-f]{40}$/i.test(graphSha) || !deployedSha || !/^[0-9a-f]{40}$/i.test(deployedSha)) return "unverified";
   return graphSha.toLowerCase() === deployedSha.toLowerCase() ? "current" : "stale";
 }
