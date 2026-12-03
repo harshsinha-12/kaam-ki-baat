@@ -5,6 +5,16 @@ Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](archi
 
 Hackathon build window: **1–4 PM IST, 2026-11-15** ([competition.md](competition.md)).
 
+## T1 — taste pass: hero, one moment, /evals, type and radius tokens, DESIGN.md — 2026-12-04 (Claude)
+
+- Requested by the user (Charan): apply the design-taste research to the landing page. Branch `claude/taste-pass`, base `7254ced`.
+- Hero: the agent list under the buttons is gone (the three agents were named three times on the first screen; the console demo names them once). Console answers no longer show unrevealed words as dim grey text.
+- "Meetings end. Doubt doesn't.": the four borrowed statistics (Microsoft 2023, Stack Overflow 2024, four chart types) are replaced by one moment from the demo scenario: three teammates, three versions of the freeze time, then the sourced answer. Labelled as a demo scenario.
+- Evals: the "Measured, not guessed." summary moved to `/evals` (`app/landing/EvalsSummary.tsx`, shown above the call evaluations); the landing nav drops Evals, the Guards lede and the footer link to it.
+- Tokens: new global `app/tokens.css` (type scale `--fs-*`, radii `--r-*`), imported in `app/layout.tsx`. Applied to the landing and evals stylesheets only: font sizes 26 → 14 unique, radii 26 → 10 (`scripts/css-audit.py 'app/landing/*.css' 'app/evals/*.css'`). Codex-owned stylesheets (`app/components/**`, `app/team`, `app/zones`) are untouched; moving them onto the tokens is a follow-up for their owner. Colour literals unchanged: next debt.
+- New: `DESIGN.md` (story, colours with meanings, type, shapes, rules), `scripts/css-audit.py`, `docs/design-taste-log.md`.
+- **Verified 2026-12-04:** `npx tsc --noEmit` passes; 299 of 299 tests pass; `next dev` screenshots at 1440 and 390 px of the hero, the new moment and `/evals`. **Not verified:** production build and Vercel preview; `/evals` live data (no Bolna credentials here, so it shows its existing "refresh unavailable" state).
+
 ## Recall calendar boundaries — 2026-11-25
 
 - Codex owns the previous-day window in `lib/core/recall-frames.ts` and its regression in `tests/hands-free.test.ts`. Base `8a10482`. Previous-day recall uses local calendar boundaries across both daylight-saving transitions. After [PR #74](https://github.com/harshsinha-12/kaam-ki-baat/pull/74), those cases pass `America/New_York` explicitly because day words follow the speaker's IANA zone.
