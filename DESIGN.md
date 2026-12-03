@@ -43,7 +43,7 @@ Type and radius tokens live in `app/tokens.css` (global); colours live at the to
 
 **The ask:** **Open workspace**. One primary button per view.
 
-One world: true black, near-white type, colour only for which agent is speaking. Judges' material (evaluations, architecture) lives on `/evals` and in the README, linked from the landing page.
+One world: true black, near-white type, colour only for which agent is speaking. `/evals` uses the same palette (it used to have its own green one). Judges' material (evaluations, architecture) lives on `/evals` and in the README, linked from the landing page.
 
 ## Colors
 
@@ -55,6 +55,8 @@ One world: true black, near-white type, colour only for which agent is speaking.
 | `leader-desk` (amber) | the lead, an approved decision | warnings |
 | `code-navigator` (coral) | Code Navigator, a code location | errors |
 | `ok`, `bad` | verified pass, verified failure | anything not verified |
+| `ivory` | the one warm accent in the Stories sections | anywhere else |
+| `pure`, `black` | hairlines and highlights; shadows | text or fills |
 
 ## Typography
 
@@ -91,4 +93,4 @@ Surface 20 > card 14 > control 10 > tiny 4; pills for chips and tags; circles fo
 - People judge a page in about 50 ms from its complexity and how familiar it looks; keep the first screen simple and let the demo carry the surprise.
 - People remember the peak and the end: the peak is the approved answer arriving with its source; the end is "Stop guessing what the team meant."
 
-Check every UI change with `python3 scripts/css-audit.py 'app/**/*.css'` and screenshots at 1440 and 390 px. Budgets for the landing and evals stylesheets: font sizes ≤ 15 (today 14, counting display clamps), radii ≤ 10 (today 10), colour literals outside token definitions ≤ 40 (today 132: the largest debt). Workspace and component stylesheets still use raw values and move onto the tokens next.
+Check every UI change with `python3 scripts/css-audit.py 'app/**/*.css'` and screenshots at 1440 and 390 px. Budgets for the landing and evals stylesheets: font sizes ≤ 15 (today 14, counting display clamps), radii ≤ 10 (today 10), colour literals outside token definitions ≤ 40 (today 47, down from 132). Workspace and component stylesheets still use raw values and move onto the tokens next.
