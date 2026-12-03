@@ -16,3 +16,12 @@ describe("public graph freshness contract", () => {
     assert.equal(graphFreshness(graphSha, "HEAD"), "unverified");
   });
 });
+
+
+describe("invalid graph provenance", () => {
+  it("does not claim a graph is stale when its own source SHA is invalid", () => {
+    for (const invalid of ["", "HEAD", "unknown", "123abc", "g".repeat(40)]) {
+      assert.equal(graphFreshness(invalid, graphSha), "unverified");
+    }
+  });
+});

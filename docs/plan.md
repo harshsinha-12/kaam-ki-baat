@@ -5,6 +5,10 @@ Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](archi
 
 Hackathon build window: **1–4 PM IST, 2026-11-15** ([competition.md](competition.md)).
 
+## Graph provenance validation — 2026-12-03 (ChatGPT)
+
+- Owner ChatGPT, branch `chatgpt/graph-provenance-validation`, base `7254ced`. Validate graph and deployment SHA before claiming freshness; malformed graph provenance is unverified, not stale. Regression tests include empty, ref-name, abbreviated and non-hex values. CI and review pending; no live changes.
+
 ## Recall calendar boundaries — 2026-11-25
 
 - Codex owns the previous-day window in `lib/core/recall-frames.ts` and its regression in `tests/hands-free.test.ts`. Base `8a10482`. Previous-day recall uses local calendar boundaries across both daylight-saving transitions. After [PR #74](https://github.com/harshsinha-12/kaam-ki-baat/pull/74), those cases pass `America/New_York` explicitly because day words follow the speaker's IANA zone.
