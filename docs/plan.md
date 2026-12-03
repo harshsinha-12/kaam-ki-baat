@@ -5,6 +5,10 @@ Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](archi
 
 Hackathon build window: **1–4 PM IST, 2026-11-15** ([competition.md](competition.md)).
 
+## Focus tracking input validation — 2026-12-03 (ChatGPT)
+
+- Owner ChatGPT, branch `chatgpt/selector-finite-calibration`, base `7254ced`. Reject nonfinite calibration and nonfinite/backward sample times without changing the selector state. Regression cases for initial and existing calibration plus out-of-order samples. CI/review pending; hardware not tested.
+
 ## Recall calendar boundaries — 2026-11-25
 
 - Codex owns the previous-day window in `lib/core/recall-frames.ts` and its regression in `tests/hands-free.test.ts`. Base `8a10482`. Previous-day recall uses local calendar boundaries across both daylight-saving transitions. After [PR #74](https://github.com/harshsinha-12/kaam-ki-baat/pull/74), those cases pass `America/New_York` explicitly because day words follow the speaker's IANA zone.
