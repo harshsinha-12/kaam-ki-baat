@@ -1,0 +1,19 @@
+# Kaam Ki Baat
+
+> Meeting mein bola. Repo mein bana? A voice teammate for engineering teams. It remembers what the team decided in meetings, asks the lead when something was only proposed, and opens the exact line of code. Every answer comes with its source.
+
+Built at Build Out Loud, Bengaluru, on Wispr Flow (meeting notes), Bolna (voice) and GitHub (code).
+
+## What it does
+- Team Memory answers "what did we decide?" from approved meeting passages, says when something was only proposed, and offers to ask the lead instead of guessing.
+- Leader Desk lets the lead, behind a passkey, approve or correct a decision; the new version is saved once and read back.
+- Code Navigator lands on the file and function a decision touches, with tests and a branch for the fix.
+- Pick an agent by turning your head (AirPods), with a webcam, or with the arrow keys.
+
+## Pages
+- [Home](https://kaam-ki-baat-xi.vercel.app/): the problem, a live demo of a question travelling, the agents and the guards.
+- [Workspace](https://kaam-ki-baat-xi.vercel.app/team): connect a repository and ask a question.
+- [Evals](https://kaam-ki-baat-xi.vercel.app/evals): how answers are measured.
+
+## Source
+- [GitHub](https://github.com/harshsinha-12/kaam-ki-baat)
