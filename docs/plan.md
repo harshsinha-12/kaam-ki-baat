@@ -5,6 +5,11 @@ Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](archi
 
 Hackathon build window: **1–4 PM IST, 2026-11-15** ([competition.md](competition.md)).
 
+## CI runtime verification — 2026-12-04 (ChatGPT)
+
+- Scope: `.github/workflows/ci.yml` and [feature map](feature-map.md) on `chatgpt/ci-runtime-verification`; no product, provider or deployment changes. Draft adds the existing `npm run smoke:zones` after the production build.
+- Baseline: main `7254ced` CI succeeded. New gate not yet executed or verified; inspect draft CI before merging. This local synthetic HTTP check does not validate visual interactions, physical voice/camera or production.
+
 ## Recall calendar boundaries — 2026-11-25
 
 - Codex owns the previous-day window in `lib/core/recall-frames.ts` and its regression in `tests/hands-free.test.ts`. Base `8a10482`. Previous-day recall uses local calendar boundaries across both daylight-saving transitions. After [PR #74](https://github.com/harshsinha-12/kaam-ki-baat/pull/74), those cases pass `America/New_York` explicitly because day words follow the speaker's IANA zone.

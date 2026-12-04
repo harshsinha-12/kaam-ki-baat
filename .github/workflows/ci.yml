@@ -15,3 +15,6 @@ jobs:
       - run: npm test
       - run: npm run snapshot:fixture -- --out /tmp/snapshot.json || echo "snapshot needs GitHub API; non-blocking"
       - run: npm run build
+      - name: Verify packaged app with isolated synthetic HTTP scenarios
+        timeout-minutes: 5
+        run: npm run smoke:zones
