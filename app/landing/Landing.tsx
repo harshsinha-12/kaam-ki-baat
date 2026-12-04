@@ -706,7 +706,7 @@ export default function Landing() {
       <footer className={s.footer}>
         <span className={s.footBrand}><BrandMark size={20} blink={false} />Kaam Ki Baat</span>
         <span>Built in three hours at Build Out Loud with Wispr Flow, Bolna and GitHub. Demo conversations are fictional.</span>
-        <span className={s.footLinks}><a href="/evals">Evals</a><a href={REPO} target="_blank" rel="noreferrer">GitHub</a></span>
+        <span className={s.footLinks}><a href="/decisions">Free decisions prompt</a><a href="/evals">Evals</a><a href={REPO} target="_blank" rel="noreferrer">GitHub</a></span>
       </footer>
     </div></ReducedMotion.Provider>
   );
