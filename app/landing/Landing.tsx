@@ -698,7 +698,7 @@ export default function Landing() {
           <p className={s.lede}>Open the workspace, connect a repository and ask your first question.</p>
           <div className={s.ctaRow} style={{ justifyContent: "center" }}>
             <a href="/team" className={`${s.btn} ${s.primary} ${s.big}`}>Open workspace</a>
-            <a href={`${REPO}/blob/main/docs/architecture.md`} className={`${s.btn} ${s.big}`} target="_blank" rel="noreferrer">Read the architecture</a>
+            <a href={`${REPO}/blob/main/docs/architecture.md`} className={s.textLink} target="_blank" rel="noreferrer">Read the architecture <span aria-hidden="true">↗</span></a>
           </div>
         </section>
       </main>
