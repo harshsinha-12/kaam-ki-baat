@@ -627,7 +627,7 @@ export default function Landing() {
             <p className={s.heroSub}>A voice teammate for engineering teams. It remembers what was decided, asks the lead when it isn’t sure, and opens the exact line of code. Every answer comes with its source.</p>
             <div className={s.ctaRow}>
               <a href="/team" className={`${s.btn} ${s.primary} ${s.big}`}>Open workspace</a>
-              <a href="#demo" className={`${s.btn} ${s.big}`}>See a question travel</a>
+              <a href="#demo" className={s.textLink}>See a question travel <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className={s.heroStage}><HeroConsole /></div>

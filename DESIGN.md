@@ -90,6 +90,9 @@ Surface 20 > card 14 > control 10 > tiny 4; pills for chips and tags; circles fo
 - Do label demo conversations as fictional.
 - Don't animate entrances for more than 600 ms; hover and click responses stay at 280 ms or less.
 - Don't add a colour without a meaning in the table above.
+- Don't put two buttons side by side. Each view has one button; a second action is a quiet text link.
+  <!-- 2026-12-04: the hero had "Open workspace" and "See a question travel" as equal buttons; the field's banned lists name "a hero with two buttons" as an AI tell. -->
+- Don't set labels in small uppercase or letter-spaced type. Labels use the body face in sentence case, a step smaller. The one exception is a rubber stamp. (Checked by `scripts/taste-lint.mjs`, rule `tracked-caps`.)
 - Don't redeclare the page's colours inside a section. Sections inherit `--ink`, `--text`, `--mute`, `--dim`, `--line` and `--ivory` from `.page` and may add only surfaces of their own.
   <!-- 2026-12-04: the story sections carried a second copy of the palette, each value a shade off the page's (#f4f4f2 vs #f6f7f9). -->
 - Do give every font shorthand the full stack (`var(--sans)`, `var(--mono)`), never a bare `var(--font-sans, …)`: when the web font fails, the bare form falls back to the browser's serif.
