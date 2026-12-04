@@ -590,8 +590,8 @@ function Integrations() {
   return (
     <div className={s.band} aria-label="Works with">
       <span className={s.bandLabel}>Runs on</span>
-      <span className={s.logoTile} data-kind="img"><img src="/brand/wispr-flow.png" alt="Wispr Flow" height={22} /></span>
-      <span className={s.logoTile} data-kind="img"><img src="/brand/bolna.png" alt="Bolna" height={30} /></span>
+      <span className={s.logoTile} data-kind="img"><img src="/brand/wispr-flow.png" alt="Wispr Flow" width={89} height={22} /></span>
+      <span className={s.logoTile} data-kind="img"><img src="/brand/bolna.png" alt="Bolna" width={47} height={30} /></span>
       <span className={s.logoTile}><GitHubIcon size={18} />GitHub</span>
       <span className={s.bandSep} aria-hidden />
       <span className={s.bandLabel}>Pick an agent with</span>
