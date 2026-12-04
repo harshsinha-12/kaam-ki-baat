@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import "./tokens.css";
 import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif, Mukta } from "next/font/google";
 
 // Self-hosted at build time by next/font: Bricolage Grotesque (headlines), Geist (UI),

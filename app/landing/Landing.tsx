@@ -221,104 +221,34 @@ function HeroConsole() {
 }
 
 /* ------------------------------------------------------------- problem */
-function Person({ on }: { on: boolean }) {
-  return <svg viewBox="0 0 24 24" className={s.person} data-on={on} aria-hidden><circle cx="12" cy="7" r="4.2" /><path d="M3.5 22c0-5 3.8-8.2 8.5-8.2s8.5 3.2 8.5 8.2z" /></svg>;
-}
+// One moment instead of borrowed statistics: the demo team, an hour after the
+// sprint sync, holding three versions of one decision. Fictional, like every
+// demo conversation on this page, and labelled so.
+const VERSIONS: { who: string; init: string; said: string }[] = [
+  { who: "Harsh", init: "HS", said: "Freeze is at 3:30, right?" },
+  { who: "Neha", init: "NK", said: "I wrote down 3:45." },
+  { who: "Aman", init: "AM", said: "I thought it was after CI goes green." },
+];
 function Problem() {
   const reduced = useContext(ReducedMotion);
-  const [ref, inView] = useInView<HTMLDivElement>(0.25);
+  const [ref, inView] = useInView<HTMLDivElement>(0.3);
   const run = inView || reduced;
-  // The numbers are the sourced claims, so they are printed as measured from
-  // the first paint (and in the server HTML). Counting up from 0 put a large
-  // "0%" on screen as the section entered. The waffle, bars, ring and clock
-  // carry the motion.
-  const focus = 68, comm = 57, next = 55, search = 61;
-  const WTI = "https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work";
   return (
-    <div ref={ref} className={s.problem} data-run={run}>
-      <article className={s.pCard}>
-        <div className={s.pNum}>{focus}<span>%</span></div>
-        <p className={s.pText}>of people don’t get enough <b>uninterrupted focus time</b>.</p>
-        <div className={s.waffle} aria-hidden>{Array.from({ length: 50 }, (_, i) => <span key={i} style={{ "--d": `${(Math.floor(i / 10) + (i % 10)) * 35}ms` } as CSSProperties}><Person on={i < 34} /></span>)}</div>
-        <div className={s.cite}>Microsoft Work Trend Index 2023, 31,000 people · <a href={WTI} target="_blank" rel="noreferrer">source</a></div>
-      </article>
-      <article className={s.pCard}>
-        <div className={s.pNum}>{comm}<span>%</span></div>
-        <p className={s.pText}>of the workday goes to <b>meetings, chat and email</b>.</p>
-        <div className={s.day} aria-hidden>
-          <div className={s.dayBar}>{[["Meetings", 23, 1], ["Chat", 19, .7], ["Email", 15, .45]].map(([l, v, o], i) => <i key={l as string} style={{ "--w": `${v}%`, "--o": o, "--d": `${i * 180}ms` } as CSSProperties} />)}</div>
-          <div className={s.dayLegend}><span>Meetings 23%</span><span>Chat 19%</span><span>Email 15%</span><span className={s.dim}>Focused work 43%</span></div>
-        </div>
-        <div className={s.cite}>Microsoft Work Trend Index 2023, Microsoft 365 usage · <a href={WTI} target="_blank" rel="noreferrer">source</a></div>
-      </article>
-      <article className={s.pCard}>
-        <div className={s.pNum}>{next}<span>%</span></div>
-        <p className={s.pText}>say <b>next steps are unclear</b> when a meeting ends.</p>
-        <svg className={s.ring} viewBox="0 0 120 120" aria-hidden><circle cx="60" cy="60" r="48" /><circle cx="60" cy="60" r="48" pathLength={100} style={{ "--p": 55 } as CSSProperties} /></svg>
-        <div className={s.cite}>Microsoft Work Trend Index 2023 · <a href={WTI} target="_blank" rel="noreferrer">source</a></div>
-      </article>
-      <article className={s.pCard}>
-        <div className={s.pNum}>{search}<span>%</span></div>
-        <p className={s.pText}>of developers spend <b>30+ minutes a day</b> searching for answers.</p>
-        <svg className={s.clock} viewBox="0 0 120 120" aria-hidden>
-          <path className={s.clockWedge} d="M60 60 L60 10 A50 50 0 0 1 60 110 Z" />
-          {Array.from({ length: 60 }, (_, i) => { const ang = (i / 60) * Math.PI * 2 - Math.PI / 2;
-            // Rounded: server and browser Math.cos can differ in the last digit (hydration mismatch).
-            const r3 = (v: number) => Math.round(v * 1000) / 1000;
-            return <line key={i} x1={r3(60 + 44 * Math.cos(ang))} y1={r3(60 + 44 * Math.sin(ang))} x2={r3(60 + (i % 5 ? 50 : 53) * Math.cos(ang))} y2={r3(60 + (i % 5 ? 50 : 53) * Math.sin(ang))} stroke={i % 5 ? "#2a2a2a" : "#6a6a6a"} strokeWidth={i % 5 ? 1.5 : 2.5} strokeLinecap="round" />; })}
-          <line className={s.clockHand} x1="60" y1="60" x2="60" y2="18" />
-          <circle cx="60" cy="60" r="3.5" fill="#fafafa" />
-        </svg>
-        <div className={s.cite}>Stack Overflow Developer Survey 2024 · <a href="https://survey.stackoverflow.co/2024/professional-developers" target="_blank" rel="noreferrer">source</a></div>
-      </article>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------- evals */
-// Real numbers: docs/codegraph/EVAL.md (28 dev questions), GitHub Actions test
-// counts on every push on 15 Nov, and the seven recorded Bolna attempts.
-const SEARCH_EVAL: [string, number | null, string][] = [["grep", null, "files only"], ["Keyword (BM25)", 46, "baseline"], ["First graph", 39, "one seed"], ["Semantic graph", 93, "ours"]];
-const TEST_HISTORY: [string, number][] = [["10:14", 148], ["10:16", 155], ["10:18", 158], ["10:19", 155], ["10:21", 156], ["10:24", 156], ["10:25", 167], ["10:31", 169], ["10:43", 172], ["10:47", 173], ["10:48", 173], ["10:53", 173], ["11:01", 173], ["11:03", 179], ["11:20", 183], ["11:24", 187], ["11:27", 193], ["11:38", 193], ["11:44", 193], ["11:51", 203], ["11:58", 193], ["12:05", 194], ["12:08", 207], ["12:11", 207], ["12:21", 217], ["12:45", 220], ["20:19", 223]];
-const CALLS: [string, number, "ok" | "err" | "web" | "idle"][] = [["Phone", 48, "ok"], ["Phone", 94, "err"], ["Phone", 50, "ok"], ["Browser", 158.5, "web"], ["Browser", 102.1, "web"], ["Browser", 11.3, "idle"], ["Browser", 0, "idle"]];
-function Evals() {
-  const reduced = useContext(ReducedMotion);
-  const [ref, inView] = useInView<HTMLDivElement>(0.25);
-  const run = inView || reduced;
-  const lo = 140, hi = 230, W = 560, H = 220;
-  const pts = TEST_HISTORY.map(([, v], i) => `${((i / (TEST_HISTORY.length - 1)) * W).toFixed(1)},${(H - ((v - lo) / (hi - lo)) * H).toFixed(1)}`).join(" ");
-  const last = TEST_HISTORY[TEST_HISTORY.length - 1];
-  return (
-    <div ref={ref} className={s.evals} data-run={run}>
-      <article className={s.eCard}>
-        <header><h3>Code search</h3><span>Right function in the top 3 · 28 questions</span></header>
-        <div className={s.bars}>
-          {SEARCH_EVAL.map(([l, v, sub], i) => (
-            <div key={l} className={s.barCol} data-hl={i === 3}>
-              <b>{v == null ? "n/a" : `${v}%`}</b>
-              <div className={s.barTrack}><i style={{ "--h": `${v ?? 0}%`, "--d": `${i * 120}ms` } as CSSProperties} /></div>
-              <span>{l}</span><small>{sub}</small>
-            </div>))}
-        </div>
-        <p className={s.eNote}>Held-out set of 12 questions never used for tuning: 33% vs 17%. <a href={`${REPO}/blob/main/docs/codegraph/EVAL.md`} target="_blank" rel="noreferrer">Full eval</a></p>
-      </article>
-      <article className={s.eCard}>
-        <header><h3>Tests on every push</h3><span>GitHub Actions, 15 Nov · 0 failures</span></header>
-        <svg className={s.trendSvg} viewBox={`-10 -20 ${W + 20} ${H + 40}`} preserveAspectRatio="none" aria-label={`Passing tests rose from ${TEST_HISTORY[0][1]} to ${last[1]}`}>
-          {[150, 175, 200, 225].map((g) => <line key={g} x1="0" x2={W} y1={H - ((g - lo) / (hi - lo)) * H} y2={H - ((g - lo) / (hi - lo)) * H} className={s.grid} />)}
-          <polyline points={pts} pathLength={1} className={s.trend} />
-        </svg>
-        <div className={s.lineFoot}><span>{TEST_HISTORY[0][1]} at {TEST_HISTORY[0][0]}</span><b>{last[1]} / {last[1]} passing</b></div>
-      </article>
-      <article className={s.eCard}>
-        <header><h3>Every call, evaluated</h3><span>7 Bolna attempts · 45 s quality gate</span></header>
-        <div className={s.calls}>
-          <i className={s.gate} style={{ left: `calc(64px + (100% - 124px) * ${45 / 170})` }}><span>45 s</span></i>
-          {CALLS.map(([ch, sec, k], i) => (
-            <div key={i} className={s.callRow}><span>{ch}</span><div><i data-k={k} style={{ "--w": `${Math.max(1, (sec / 170) * 100)}%`, "--d": `${i * 90}ms` } as CSSProperties} /></div><b>{sec}s</b></div>))}
-        </div>
-        <p className={s.eNote}>The 94 s call ended with a voice-provider error. Each call has a written review. <a href="/evals">Open call evals</a></p>
-      </article>
+    <div ref={ref} className={s.moment} data-run={run}>
+      <p className={s.momentWhen}>Sprint sync ended at 11:04. It is now 12:10.</p>
+      <ol className={s.momentVoices} aria-label="Three teammates, three versions">
+        {VERSIONS.map((v, i) => (
+          <li key={v.who} style={{ "--i": i } as CSSProperties}>
+            <span className={s.momentAv} aria-hidden>{v.init}</span>
+            <span><b>{v.who}</b><q>{v.said}</q></span>
+          </li>
+        ))}
+      </ol>
+      <div className={s.momentAnswer} style={{ "--i": 3 } as CSSProperties}>
+        <AgentGlyph zone="leader_desk" size={26} reduced />
+        <p><b>Decided: 3:45, once CI is green on the current commit.</b><span>Wispr notes, Sprint sync passage 11 · approved by Charan · read back</span></p>
+      </div>
+      <p className={s.momentNote}>Demo scenario. One decision, three memories, and the one answer with a source.</p>
     </div>
   );
 }
@@ -596,7 +526,6 @@ const NAV = [
   { id: "agents", label: "Agents" },
   { id: "leads", label: "For leads" },
   { id: "guards", label: "Guards" },
-  { id: "evals", label: "Evals" },
 ];
 
 function Nav() {
@@ -661,8 +590,8 @@ function Integrations() {
   return (
     <div className={s.band} aria-label="Works with">
       <span className={s.bandLabel}>Runs on</span>
-      <span className={s.logoTile} data-kind="img"><img src="/brand/wispr-flow.png" alt="Wispr Flow" height={22} /></span>
-      <span className={s.logoTile} data-kind="img"><img src="/brand/bolna.png" alt="Bolna" height={30} /></span>
+      <span className={s.logoTile} data-kind="img"><img src="/brand/wispr-flow.png" alt="Wispr Flow" width={89} height={22} /></span>
+      <span className={s.logoTile} data-kind="img"><img src="/brand/bolna.png" alt="Bolna" width={47} height={30} /></span>
       <span className={s.logoTile}><GitHubIcon size={18} />GitHub</span>
       <span className={s.bandSep} aria-hidden />
       <span className={s.bandLabel}>Pick an agent with</span>
@@ -698,17 +627,8 @@ export default function Landing() {
             <p className={s.heroSub}>A voice teammate for engineering teams. It remembers what was decided, asks the lead when it isn’t sure, and opens the exact line of code. Every answer comes with its source.</p>
             <div className={s.ctaRow}>
               <a href="/team" className={`${s.btn} ${s.primary} ${s.big}`}>Open workspace</a>
-              <a href="#demo" className={`${s.btn} ${s.big}`}>See a question travel</a>
+              <a href="#demo" className={s.textLink}>See a question travel <span aria-hidden="true">↓</span></a>
             </div>
-            <ol className={s.heroAgents} aria-label="The three agents">
-              {ZONES.map((z) => (
-                <li key={z} style={{ "--c": ZONE_HEX[z] } as CSSProperties}>
-                  <AgentGlyph zone={z} size={30} reduced />
-                  <span><b>{SCRIPT[z].label}</b><small>{SCRIPT[z].role}</small></span>
-                  <kbd className={s.kbd}>{SCRIPT[z].key}</kbd>
-                </li>
-              ))}
-            </ol>
           </div>
           <div className={s.heroStage}><HeroConsole /></div>
         </header>
@@ -720,7 +640,7 @@ export default function Landing() {
         </section>
 
         <section id="problem" className={s.section}>
-          <SectionHead title="Meetings end. Doubt doesn’t." lede="A decision gets spoken, never written down properly, and an hour later three people remember three different versions. These are the numbers behind that feeling." />
+          <SectionHead title="Meetings end. Doubt doesn’t." lede="A decision gets spoken, never written down properly, and an hour later three people remember three different versions. This is what that hour looks like." />
           <Problem />
           <DoubtLoop />
         </section>
@@ -743,7 +663,7 @@ export default function Landing() {
         </section>
 
         <section id="guards" className={s.section}>
-          <SectionHead title="Confident is easy. Correct is the product." lede="Six questions where a general chatbot sounds helpful and is wrong. Each refusal below is a rule in the code, with a test." />
+          <SectionHead title="Confident is easy. Correct is the product." lede={<>Six questions where a general chatbot sounds helpful and is wrong. Each refusal below is a rule in the code, with a test. The measurements live on <a href="/evals">the evals page</a>.</>} />
           <Guards />
         </section>
 
@@ -752,10 +672,6 @@ export default function Landing() {
           <CodeNav />
         </section>
 
-        <section id="evals" className={s.section}>
-          <SectionHead title="Measured, not guessed." lede="Numbers from our own repository and our own calls. Read them as a regression guard, not a public benchmark." />
-          <Evals />
-        </section>
 
         <section id="how" className={s.section}>
           <SectionHead title="Sources in. Evidence out." lede="Wispr supplies reviewed passages from one approved meeting, GitHub supplies commit-pinned code. Fixed rules decide status; the language model only explains." />
@@ -782,7 +698,7 @@ export default function Landing() {
           <p className={s.lede}>Open the workspace, connect a repository and ask your first question.</p>
           <div className={s.ctaRow} style={{ justifyContent: "center" }}>
             <a href="/team" className={`${s.btn} ${s.primary} ${s.big}`}>Open workspace</a>
-            <a href={`${REPO}/blob/main/docs/architecture.md`} className={`${s.btn} ${s.big}`} target="_blank" rel="noreferrer">Read the architecture</a>
+            <a href={`${REPO}/blob/main/docs/architecture.md`} className={s.textLink} target="_blank" rel="noreferrer">Read the architecture <span aria-hidden="true">↗</span></a>
           </div>
         </section>
       </main>
@@ -790,7 +706,7 @@ export default function Landing() {
       <footer className={s.footer}>
         <span className={s.footBrand}><BrandMark size={20} blink={false} />Kaam Ki Baat</span>
         <span>Built in three hours at Build Out Loud with Wispr Flow, Bolna and GitHub. Demo conversations are fictional.</span>
-        <span className={s.footLinks}><a href="/evals">Call evals</a><a href={REPO} target="_blank" rel="noreferrer">GitHub</a></span>
+        <span className={s.footLinks}><a href="/decisions">Free decisions prompt</a><a href="/evals">Evals</a><a href={REPO} target="_blank" rel="noreferrer">GitHub</a></span>
       </footer>
     </div></ReducedMotion.Provider>
   );

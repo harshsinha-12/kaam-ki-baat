@@ -1,0 +1,26 @@
+/* /decisions: one useful thing people keep. Same world as the landing page (dark, Geist), one button. */
+.wrap { max-width: calc(880px + 2 * var(--gutter)); margin: 0 auto; padding: clamp(56px, 8vw, 96px) var(--gutter) 96px; display: grid; gap: 22px; }
+.back { color: var(--mute); font-size: var(--fs-sm); text-decoration: none; width: fit-content; }
+.back:hover { color: var(--ink); }
+.h1 { font: 650 clamp(36px, 5vw, 60px)/1.02 var(--display); letter-spacing: -.035em; color: var(--ink); margin: 0; max-width: 16ch; text-wrap: balance; }
+.h2 { font: 650 clamp(22px, 2.4vw, 30px)/1.1 var(--display); letter-spacing: -.02em; color: var(--ink); margin: 0; }
+
+.promptBox { margin-top: 10px; border-radius: var(--r-surface); background: var(--s1); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.prompt { margin: 0; padding: 22px 24px; overflow-x: auto; white-space: pre-wrap; font: 400 var(--fs-md)/1.6 var(--mono); color: var(--text); }
+.cursor { color: var(--mute); }
+.promptBar { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; padding: 14px 16px 14px 24px; border-top: 1px solid var(--line); background: var(--s2); }
+.note { color: var(--mute); font-size: var(--fs-sm); }
+
+.example { display: grid; gap: 10px; margin-top: 34px; }
+.exampleNote { margin: 0; color: var(--mute); font-size: var(--fs-sm); }
+.tableWrap { overflow-x: auto; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+.table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--fs-sm); color: var(--text); }
+.table th { text-align: left; font-weight: 600; color: var(--mute); padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.table td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table tr:last-child td { border-bottom: 0; }
+.source { color: var(--mute); }
+.status { display: inline-block; padding: 2px 8px; border-radius: var(--r-pill); background: var(--s3); color: var(--text); white-space: nowrap; }
+.status[data-decided="true"] { background: var(--ivory); color: var(--ivory-ink); }
+.open { margin: 6px 0 0; color: var(--text); font-size: var(--fs-md); }
+.more { margin: 28px 0 0; color: var(--mute); font-size: var(--fs-md); line-height: 1.6; max-width: 62ch; }
+.moreLink { margin: 0; }

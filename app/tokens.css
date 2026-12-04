@@ -1,0 +1,21 @@
+/* Kaam Ki Baat design tokens shared by every page. Values and meanings: DESIGN.md. */
+:root {
+  /* Type scale (px). Dense interface: every size on a page comes from here. */
+  --fs-micro: 9px;  /* text inside drawn illustrations only */
+  --fs-2xs: 11px;   /* mono labels, kbd hints */
+  --fs-xs: 12px;    /* captions, sources */
+  --fs-sm: 13px;    /* secondary UI text */
+  --fs-md: 14px;    /* controls, dense lists */
+  --fs-base: 15px;  /* body */
+  --fs-lg: 16px;
+  --fs-xl: 18px;    /* quotes, card titles */
+  --fs-2xl: 22px;
+  --fs-3xl: 30px;
+  --fs-4xl: 40px;
+  /* Radii follow hierarchy: surface > card > control > tiny; pills and circles aside. */
+  --r-tiny: 4px;
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-surface: 20px;
+  --r-pill: 999px;
+}
