@@ -7,6 +7,10 @@ Rules live in [AGENTS.md](../AGENTS.md). Design lives in [architecture.md](archi
 
 Hackathon build window: **1–4 PM IST, 2026-11-15** ([competition.md](competition.md)).
 
+## Focus tracking input validation — 2026-12-03 (ChatGPT)
+
+- Owner ChatGPT, branch `chatgpt/selector-finite-calibration`, base `7254ced`. Reject nonfinite calibration and nonfinite/backward sample times without changing the selector state. Regression cases for initial and existing calibration plus out-of-order samples. CI/review pending; hardware not tested.
+
 ## Graph provenance validation — 2026-12-03 (ChatGPT)
 
 - Owner ChatGPT, branch `chatgpt/graph-provenance-validation`, base `7254ced`. Validate graph and deployment SHA before claiming freshness; malformed graph provenance is unverified, not stale. Regression tests include empty, ref-name, abbreviated and non-hex values. CI and review pending; no live changes.
