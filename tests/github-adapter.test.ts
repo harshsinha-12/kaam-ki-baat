@@ -4,7 +4,7 @@ import { githubClient, GitHubRequestError } from "../lib/adapters/github";
 
 const fakeFetch = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as unknown as typeof fetch;
 const json = (body: unknown, headers?: Record<string, string>, status = 200) => new Response(JSON.stringify(body), { status, headers });
-const pr = { title: "Scoped change", state: "open", head: { sha: "abc1234" }, changed_files: 101, html_url: "https://github.com/o/r/pull/2" };
+const pr = { title: "Scoped change", state: "open", head: { sha: "abc1234" }, base: { sha: "def5678" }, changed_files: 101, html_url: "https://github.com/o/r/pull/2" };
 
 describe("GitHub adapter", () => {
   it("drops skipped/neutral check runs instead of reporting them as failures", async () => {
@@ -37,7 +37,45 @@ describe("GitHub adapter", () => {
     const checks = await gh.checksFor("abc1234");
     assert.equal(checks.length, 101);
     assert.equal(checks.at(-1)?.conclusion, "failure");
-    assert.equal(urls.length, 5);
+    assert.equal(urls.length, 6);
+  });
+
+  for (const side of ["head", "base"] as const) {
+    it(`rejects a same-size PR diff when its ${side} changes during pagination`, async () => {
+      let metadata = 0;
+      const gh = githubClient("o/r", undefined, async (input) => {
+        const url = String(input);
+        if (url.endsWith("/pulls/2")) {
+          return json({ ...pr, changed_files: 2, ...(metadata++ ? { [side]: { sha: "9999999" } } : {}) });
+        }
+        if (url.includes("&page=2")) return json([{ filename: "lib/from-new-revision.ts" }]);
+        return json([{ filename: "lib/from-old-revision.ts" }], { link: '<https://api.github.com/repos/o/r/pulls/2/files?per_page=100&page=2>; rel="next"' });
+      });
+      await assert.rejects(() => gh.pullRequest(2), /PR #2 changed while reading file evidence/);
+      assert.equal(metadata, 2);
+    });
+  }
+
+  it("uses the final PR state when the diff stays the same", async () => {
+    let metadata = 0;
+    const gh = githubClient("o/r", undefined, async (input, init) => {
+      assert.equal(init?.cache, "no-store");
+      if (!String(input).endsWith("/pulls/2")) return json([{ filename: "lib/change.ts" }]);
+      const merged = metadata++ === 1;
+      return json({ ...pr, changed_files: 1, ...(merged ? { state: "closed", merged_at: "2026-12-02", merge_commit_sha: "7654321" } : {}) });
+    });
+    const record = await gh.pullRequest(2);
+    assert.equal(record.state, "merged");
+    assert.equal(record.headSha, "abc1234");
+    assert.equal(record.mergedSha, "7654321");
+    assert.deepEqual(record.changedFiles, ["lib/change.ts"]);
+  });
+
+  it("rejects repeated filenames even when the file count matches", async () => {
+    const gh = githubClient("o/r", undefined, async (input) => String(input).endsWith("/pulls/2")
+      ? json({ ...pr, changed_files: 2 })
+      : json([{ filename: "lib/repeated.ts" }, { filename: "lib/repeated.ts" }]));
+    await assert.rejects(() => gh.pullRequest(2), /file evidence contains repeated paths/);
   });
 
   it("rejects incomplete PR files and a failed later page instead of returning partial evidence", async () => {

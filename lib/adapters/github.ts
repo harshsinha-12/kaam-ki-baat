@@ -28,6 +28,7 @@ export function githubClient(repository: string, token = process.env.GITHUB_TOKE
   const get = async (url: string) => {
     const res = await fetchImpl(url, {
       headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      cache: "no-store",
       signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) {
@@ -70,12 +71,22 @@ export function githubClient(repository: string, token = process.env.GITHUB_TOKE
   return {
     async pullRequest(number) {
       if (!Number.isSafeInteger(number) || number < 1) throw new Error("PR number must be a positive integer");
-      const { body: pr } = await get(`${base}/pulls/${number}`);
+      const url = `${base}/pulls/${number}`;
+      const { body: before } = await get(url);
       const files = await pages<{ filename: string }>(`/pulls/${number}/files`, (body) => body);
       // GitHub caps the files endpoint at 3,000. An incomplete list must not
       // become a snapshot that silently misses the relevant code.
-      if (typeof pr.changed_files === "number" && files.length !== pr.changed_files) {
-        throw new Error(`GitHub PR #${number} file evidence is incomplete (${files.length}/${pr.changed_files})`);
+      if (typeof before.changed_files === "number" && files.length !== before.changed_files) {
+        throw new Error(`GitHub PR #${number} file evidence is incomplete (${files.length}/${before.changed_files})`);
+      }
+      const changedFiles = files.map((f) => f.filename);
+      if (new Set(changedFiles).size !== changedFiles.length) {
+        throw new Error(`GitHub PR #${number} file evidence contains repeated paths`);
+      }
+      // The pull-request files endpoint follows the moving PR, not a commit SHA.
+      const { body: pr } = await get(url);
+      if (before.head.sha !== pr.head.sha || before.base.sha !== pr.base.sha || before.changed_files !== pr.changed_files) {
+        throw new Error(`GitHub PR #${number} changed while reading file evidence; retry the snapshot`);
       }
       return {
         kind: "pr",
@@ -86,7 +97,7 @@ export function githubClient(repository: string, token = process.env.GITHUB_TOKE
         state: pr.merged_at ? "merged" : pr.state === "open" ? "open" : "closed_unmerged",
         headSha: pr.head.sha,
         mergedSha: pr.merge_commit_sha && pr.merged_at ? pr.merge_commit_sha : undefined,
-        changedFiles: files.map((f) => f.filename),
+        changedFiles,
         url: pr.html_url,
       };
     },
