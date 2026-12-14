@@ -72,9 +72,9 @@ export function traceTrail(story: RepoStory, question: string, max = 6): Trail {
   if (explicit.length) {
     const prs = explicit.map((n) => byNumber.get(n)).filter((p): p is StoryPR => Boolean(p));
     const areas = story.areas.filter((a) => prs.some((p) => p.areas.includes(a.id)));
-    const sentences = prs.length
-      ? prs.map((p) => `Pull request ${p.number}, merged at ${clock(p.mergedAt)}: ${p.what} It touched ${p.filesChanged} files, mostly in ${p.topFolders.slice(0, 2).join(" and ")}.`)
-      : [`I can't find pull request ${explicit.join(", ")} on main.`];
+    const sentences = prs.map((p) => `Pull request ${p.number}, merged at ${clock(p.mergedAt)}: ${p.what} It touched ${p.filesChanged} files, mostly in ${p.topFolders.slice(0, 2).join(" and ")}.`);
+    const missing = explicit.filter(n => !byNumber.has(n));
+    if (missing.length) sentences.push(`I can't find pull request ${missing.join(", ")} on main.`);
     return { question, areas, prs, sentences, lead: 0 };
   }
 
@@ -85,9 +85,17 @@ export function traceTrail(story: RepoStory, question: string, max = 6): Trail {
   const main = areas[0];
   const all = story.prs.filter((p) => p.areas.includes(main.id));
   // Keep the first (where it started), the latest (where to look first) and the biggest in between.
+  const limit = Number.isFinite(max) ? Math.max(0, Math.floor(max)) : 6;
+  if (all.length === 0 || limit === 0) {
+    return { question, areas, prs: [], sentences: [`${main.label}: ${main.plain} ${all.length} pull request${all.length === 1 ? "" : "s"} shaped it.`], lead: 1 };
+  }
+  if (limit === 1 && all.length > 1) {
+    const latest = all[all.length - 1];
+    return { question, areas, prs: [latest], sentences: [`${main.label}: ${main.plain} ${all.length} pull requests shaped it.`, `The latest change is pull request ${latest.number} at ${clock(latest.mergedAt)}: ${latest.what} If something looks wrong here, start there.`], lead: 1 };
+  }
   let prs = all;
-  if (all.length > max) {
-    const middle = all.slice(1, -1).sort((a, b) => b.filesChanged - a.filesChanged).slice(0, max - 2);
+  if (all.length > limit) {
+    const middle = all.slice(1, -1).sort((a, b) => b.filesChanged - a.filesChanged).slice(0, limit - 2);
     prs = [all[0], ...middle, all[all.length - 1]].sort((a, b) => a.mergedAt.localeCompare(b.mergedAt));
   }
   const first = prs[0], last = prs[prs.length - 1];

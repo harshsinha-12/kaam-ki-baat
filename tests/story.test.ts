@@ -61,3 +61,23 @@ test("story references are not inferred from identifiers or repeated for the sam
     [24],
   );
 });
+
+
+test("a mixed explicit PR request acknowledges missing references", () => {
+  const result = traceTrail(story, "what did PR 24 and PR 999999 do?");
+  assert.deepEqual(result.prs.map(p => p.number), [24]);
+  assert.match(result.sentences.at(-1)!, /can't find pull request 999999/);
+});
+test("a matched area without any merged PR has no invented history", () => {
+  const empty: RepoStory = { ...story, areas: [{ id: "empty", label: "empty area", plain: "A new area.", color: "#fff", keywords: ["empty"] }], prs: [] };
+  const result = traceTrail(empty, "empty area");
+  assert.deepEqual(result.prs, []);
+  assert.match(result.sentences[0], /0 pull requests/);
+});
+test("an area trail respects zero and one PR limits", () => {
+  assert.equal(traceTrail(story, "who approves on the leader desk?", 0).prs.length, 0);
+  const one = traceTrail(story, "who approves on the leader desk?", 1);
+  const full = traceTrail(story, "who approves on the leader desk?", 1000);
+  assert.deepEqual(one.prs.map(p => p.number), [full.prs.at(-1)!.number]);
+  assert.match(one.sentences[1], /latest change/);
+});
